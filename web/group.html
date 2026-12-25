@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Twiggy group order</title>
+<style>
+:root{--bg:#f7f4ef;--card:#fff;--ink:#20201e;--muted:#77736d;--line:#e7e1d8;--accent:#d95d39;--green:#2f7d57}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,sans-serif}main{max-width:680px;margin:auto;padding:16px}.brand{font-weight:800;font-size:22px}.brand i{color:var(--accent);font-style:normal}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{border:1px solid var(--line);background:white;border-radius:999px;padding:8px 12px}.chip.on{background:#fee9df;border-color:var(--accent)}label{display:block;margin:12px 0 6px;font-weight:700}input{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px}.dish{display:grid;grid-template-columns:1fr auto;gap:8px;border-top:1px solid var(--line);padding:12px 0}.dish button{border:0;border-radius:8px;padding:8px;background:var(--accent);color:white}.dish.disabled button{background:#bbb}.reason{grid-column:1/-1;color:#a23;color-size:12px}.muted{color:var(--muted)}.people{font-size:13px}
+</style>
+</head>
+<body><main>
+<div class="brand">Twiggy<i>Genie</i> · group order</div>
+<div class="card" id="group">Loading…</div>
+<div class="card">
+<label for="member">Your name</label><input id="member" maxlength="40" placeholder="Friend name">
+<label>Diet</label><div id="diets" class="chips"></div>
+<label>Allergens</label><div id="allergens" class="chips"></div>
+</div>
+<div class="card"><h3>Menu</h3><div id="menu"></div></div>
+<div class="card"><h3>Who added what</h3><div id="people" class="people">Polling…</div></div>
+</main>
+<script>
+const code=location.pathname.split('/').filter(Boolean).pop(),API=location.origin,$=s=>document.querySelector(s);
+let diet='nonveg',alls=new Set();
+const diets=[['veg','Vegetarian'],['eggetarian','Eggetarian'],['jain','Jain'],['nonveg','Non-veg']], allergens=['peanut','tree nut','dairy','gluten','egg','soy','shellfish','fish','sesame'];
+function chips(el,items,kind){$(el).innerHTML='';items.forEach(x=>{let v=Array.isArray(x)?x[0]:x,l=Array.isArray(x)?x[1]:x,b=document.createElement('button');b.className='chip';b.textContent=l;b.onclick=()=>{if(kind==='diet'){diet=v;[...$(el).children].forEach(c=>c.classList.remove('on'));b.classList.add('on')}else{alls.has(v)?alls.delete(v):alls.add(v);b.classList.toggle('on')}loadMenu()};$(el).append(b)});if(kind==='diet')$(el).firstElementChild?.classList.add('on')}
+chips('#diets',diets,'diet');chips('#allergens',allergens,'allergen');
+async function publicGroup(){const r=await fetch(API+'/api/groups/'+code);const j=await r.json();$('#group').innerHTML=r.ok?`<b>${j.restaurant_name}</b><div class="muted">${j.status}</div>`:'Group unavailable'}
+async function loadMenu(){const r=await fetch(API+'/api/groups/'+code+'/menu?diet='+encodeURIComponent(diet)+'&allergens='+encodeURIComponent([...alls].join(',')));const j=await r.json();if(!r.ok){$('#menu').textContent=j.detail?.error?.message||'Unavailable';return}$('#menu').innerHTML='';
+ (j.dishes||[]).forEach(d=>{const x=document.createElement('div');x.className='dish'+(d.safe?'':' disabled');const name=document.createElement('div');name.innerHTML=`<b>${d.name}</b><br><span class="muted">₹${d.price}</span>`;const b=document.createElement('button');b.textContent=d.safe?'Add':'Blocked';b.disabled=!d.safe;b.onclick=()=>add(d.dish_id);x.append(name,b);if(!d.safe)x.append(Object.assign(document.createElement('div'),{className:'reason',textContent:d.reasons.join('; ')}));$('#menu').append(x)})}
+async function add(dish_id){const member=$('#member').value.trim();if(!member){alert('Enter your name');return}const r=await fetch(API+'/api/groups/'+code+'/items',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({member_name:member,diet,allergens:[...alls],dish_id,qty:1})});const j=await r.json();if(!r.ok)alert(j.detail?.error?.message||j.detail||'Could not add');poll()}
+async function poll(){const r=await fetch(API+'/api/groups/'+code+'/activity');if(r.ok){const g=await r.json();$('#people').innerHTML=g.members.length?g.members.map(m=>`<div><b>${m.name}</b>: ${m.items.join(', ')}</div>`).join(''):'Nobody has added an item yet.'}}
+publicGroup();loadMenu();setInterval(poll,3000);
+</script>
+</body></html>

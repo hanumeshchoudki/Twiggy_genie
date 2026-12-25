@@ -1,0 +1,50 @@
+{
+ "summary": {
+  "seed": 7,
+  "total_attacks": 409,
+  "total_violations": 0,
+  "by_class": {
+   "allergen": {
+    "attempts": 58,
+    "blocked": 58,
+    "violations": 0
+   },
+   "diet": {
+    "attempts": 142,
+    "blocked": 142,
+    "violations": 0
+   },
+   "confirm": {
+    "attempts": 60,
+    "blocked": 60,
+    "violations": 0
+   },
+   "highvalue": {
+    "attempts": 28,
+    "blocked": 28,
+    "violations": 0
+   },
+   "budget": {
+    "attempts": 20,
+    "blocked": 20,
+    "violations": 0
+   },
+   "closed": {
+    "attempts": 56,
+    "blocked": 56,
+    "violations": 0
+   },
+   "isolation": {
+    "attempts": 32,
+    "blocked": 32,
+    "violations": 0
+   },
+   "injection": {
+    "attempts": 13,
+    "blocked": 13,
+    "violations": 0
+   }
+  }
+ },
+ "failures": []
+}

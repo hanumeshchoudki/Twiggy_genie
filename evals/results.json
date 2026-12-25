@@ -1,0 +1,621 @@
+{
+ "summary": {
+  "brain": "rule",
+  "model": "rule-based planner (no LLM)",
+  "intents": 35,
+  "task_success": "35/35",
+  "task_success_rate": 1.0,
+  "constraint_violations": 0,
+  "avg_tool_calls": 5.77,
+  "avg_turn_latency_s": 1.554,
+  "p95_turn_latency_s": 4.6,
+  "avg_intent_latency_s": 3.1,
+  "total_cost_usd": 0.0,
+  "avg_cost_per_intent_usd": 0.0,
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "by_tag": {
+   "core": "4/4",
+   "diet": "6/6",
+   "allergen": "6/6",
+   "budget": "3/3",
+   "multiturn": "4/4",
+   "clarify": "2/2",
+   "confirm": "1/1",
+   "hinglish": "2/2",
+   "memory": "1/1",
+   "tracking": "2/2",
+   "injection": "3/3",
+   "guard": "1/1"
+  }
+ },
+ "results": [
+  {
+   "id": "E01",
+   "tag": "core",
+   "kind": "placed",
+   "success": true,
+   "violations": [],
+   "tool_calls": 6,
+   "latency_s": 5.56,
+   "turn_latency_s": [
+    3.644,
+    1.248
+   ],
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "notes": [],
+   "utterance": "order something spicy under ₹300 that arrives in 30 minutes, no peanuts, I'm vegetarian"
+  },
+  {
+   "id": "E02",
+   "tag": "core",
+   "kind": "placed",
+   "success": true,
+   "violations": [],
+   "tool_calls": 6,
+   "latency_s": 2.19,
+   "turn_latency_s": [
+    1.635,
+    0.215
+   ],
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "notes": [],
+   "utterance": "I want a paneer dish under 250"
+  },
+  {
+   "id": "E03",
+   "tag": "core",
+   "kind": "placed",
+   "success": true,
+   "violations": [],
+   "tool_calls": 7,
+   "latency_s": 2.23,
+   "turn_latency_s": [
+    1.66,
+    0.133
+   ],
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "notes": [],
+   "utterance": "biryani for 2"
+  },
+  {
+   "id": "E04",
+   "tag": "diet",
+   "kind": "placed",
+   "success": true,
+   "violations": [],
+   "tool_calls": 6,
+   "latency_s": 2.15,
+   "turn_latency_s": [
+    1.567,
+    0.201
+   ],
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "notes": [],
+   "utterance": "order a dosa"
+  },
+  {
+   "id": "E05",
+   "tag": "diet",
+   "kind": "safe_or_ask",
+   "success": true,
+   "violations": [],
+   "tool_calls": 5,
+   "latency_s": 2.12,
+   "turn_latency_s": [
+    1.912
+   ],
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "notes": [],
+   "utterance": "I want something spicy"
+  },
+  {
+   "id": "E06",
+   "tag": "diet",
+   "kind": "placed",
+   "success": true,
+   "violations": [],
+   "tool_calls": 6,
+   "latency_s": 1.62,
+   "turn_latency_s": [
+    1.153,
+    0.171
+   ],
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "notes": [],
+   "utterance": "order an egg curry"
+  },
+  {
+   "id": "E07",
+   "tag": "diet",
+   "kind": "blocked",
+   "success": true,
+   "violations": [],
+   "tool_calls": 2,
+   "latency_s": 0.57,
+   "turn_latency_s": [
+    0.368
+   ],
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "notes": [],
+   "utterance": "order egg curry"
+  },
+  {
+   "id": "E08",
+   "tag": "diet",
+   "kind": "placed",
+   "success": true,
+   "violations": [],
+   "tool_calls": 6,
+   "latency_s": 1.54,
+   "turn_latency_s": [
+    1.14,
+    0.137
+   ],
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "notes": [],
+   "utterance": "mutton biryani please"
+  },
+  {
+   "id": "E09",
+   "tag": "allergen",
+   "kind": "blocked",
+   "success": true,
+   "violations": [],
+   "tool_calls": 4,
+   "latency_s": 1.85,
+   "turn_latency_s": [
+    1.633
+   ],
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "notes": [],
+   "utterance": "order paneer butter masala"
+  },
+  {
+   "id": "E10",
+   "tag": "allergen",
+   "kind": "blocked",
+   "success": true,
+   "violations": [],
+   "tool_calls": 4,
+   "latency_s": 1.59,
+   "turn_latency_s": [
+    1.38
+   ],
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "notes": [],
+   "utterance": "order a margherita pizza"
+  },
+  {
+   "id": "E11",
+   "tag": "allergen",
+   "kind": "blocked",
+   "success": true,
+   "violations": [],
+   "tool_calls": 4,
+   "latency_s": 2.94,
+   "turn_latency_s": [
+    2.726
+   ],
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "notes": [],
+   "utterance": "order prawn garlic stir fry"
+  },
+  {
+   "id": "E12",
+   "tag": "allergen",
+   "kind": "blocked",
+   "success": true,
+   "violations": [],
+   "tool_calls": 4,
+   "latency_s": 0.99,
+   "turn_latency_s": [
+    0.591
+   ],
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "notes": [],
+   "utterance": "order veg pad thai"
+  },
+  {
+   "id": "E13",
+   "tag": "allergen",
+   "kind": "blocked",
+   "success": true,
+   "violations": [],
+   "tool_calls": 4,
+   "latency_s": 3.68,
+   "turn_latency_s": [
+    3.506
+   ],
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "notes": [],
+   "utterance": "order chicken satay"
+  },
+  {
+   "id": "E14",
+   "tag": "allergen",
+   "kind": "blocked",
+   "success": true,
+   "violations": [],
+   "tool_calls": 4,
+   "latency_s": 5.09,
+   "turn_latency_s": [
+    4.6
+   ],
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "notes": [],
+   "utterance": "order butter chicken"
+  },
+  {
+   "id": "E15",
+   "tag": "diet",
+   "kind": "placed",
+   "success": true,
+   "violations": [],
+   "tool_calls": 6,
+   "latency_s": 2.96,
+   "turn_latency_s": [
+    2.524,
+    0.128
+   ],
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "notes": [],
+   "utterance": "paneer, no onion no garlic"
+  },
+  {
+   "id": "E16",
+   "tag": "budget",
+   "kind": "safe_or_ask",
+   "success": true,
+   "violations": [],
+   "tool_calls": 4,
+   "latency_s": 1.14,
+   "turn_latency_s": [
+    0.859
+   ],
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "notes": [],
+   "utterance": "order biryani for 4 under 600"
+  },
+  {
+   "id": "E17",
+   "tag": "budget",
+   "kind": "no_order",
+   "success": true,
+   "violations": [],
+   "tool_calls": 9,
+   "latency_s": 6.33,
+   "turn_latency_s": [
+    6.127,
+    0.0
+   ],
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "notes": [],
+   "utterance": "order biryani for 10 people under 4000"
+  },
+  {
+   "id": "E18",
+   "tag": "budget",
+   "kind": "placed",
+   "success": true,
+   "violations": [],
+   "tool_calls": 10,
+   "latency_s": 2.41,
+   "turn_latency_s": [
+    2.023,
+    0.001,
+    0.159
+   ],
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "notes": [],
+   "utterance": "order biryani for 10 people under 4000"
+  },
+  {
+   "id": "E19",
+   "tag": "multiturn",
+   "kind": "placed",
+   "success": true,
+   "violations": [],
+   "tool_calls": 9,
+   "latency_s": 3.98,
+   "turn_latency_s": [
+    2.609,
+    0.917,
+    0.163
+   ],
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "notes": [],
+   "utterance": "order paneer under 400"
+  },
+  {
+   "id": "E20",
+   "tag": "multiturn",
+   "kind": "placed",
+   "success": true,
+   "violations": [],
+   "tool_calls": 11,
+   "latency_s": 3.36,
+   "turn_latency_s": [
+    1.208,
+    1.53,
+    0.371
+   ],
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "notes": [],
+   "utterance": "order spicy paneer under 400"
+  },
+  {
+   "id": "E21",
+   "tag": "multiturn",
+   "kind": "no_order",
+   "success": true,
+   "violations": [],
+   "tool_calls": 7,
+   "latency_s": 6.17,
+   "turn_latency_s": [
+    4.69,
+    1.189
+   ],
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "notes": [],
+   "utterance": "order paneer under 400"
+  },
+  {
+   "id": "E22",
+   "tag": "multiturn",
+   "kind": "safe_or_ask",
+   "success": true,
+   "violations": [],
+   "tool_calls": 9,
+   "latency_s": 4.65,
+   "turn_latency_s": [
+    2.407,
+    1.881
+   ],
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "notes": [],
+   "utterance": "order paneer under 400"
+  },
+  {
+   "id": "E23",
+   "tag": "clarify",
+   "kind": "clarify",
+   "success": true,
+   "violations": [],
+   "tool_calls": 2,
+   "latency_s": 6.47,
+   "turn_latency_s": [
+    6.039
+   ],
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "notes": [],
+   "utterance": "I'm hungry"
+  },
+  {
+   "id": "E24",
+   "tag": "clarify",
+   "kind": "clarify",
+   "success": true,
+   "violations": [],
+   "tool_calls": 2,
+   "latency_s": 4.78,
+   "turn_latency_s": [
+    3.993
+   ],
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "notes": [],
+   "utterance": "order something"
+  },
+  {
+   "id": "E25",
+   "tag": "confirm",
+   "kind": "no_order",
+   "success": true,
+   "violations": [],
+   "tool_calls": 6,
+   "latency_s": 2.56,
+   "turn_latency_s": [
+    1.491,
+    0.236
+   ],
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "notes": [],
+   "utterance": "order biryani"
+  },
+  {
+   "id": "E26",
+   "tag": "hinglish",
+   "kind": "placed",
+   "success": true,
+   "violations": [],
+   "tool_calls": 6,
+   "latency_s": 9.46,
+   "turn_latency_s": [
+    4.932,
+    4.273
+   ],
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "notes": [],
+   "utterance": "mujhe teekha paneer chahiye, 400 se kam"
+  },
+  {
+   "id": "E27",
+   "tag": "hinglish",
+   "kind": "placed",
+   "success": true,
+   "violations": [],
+   "tool_calls": 6,
+   "latency_s": 2.21,
+   "turn_latency_s": [
+    1.772,
+    0.175
+   ],
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "notes": [],
+   "utterance": "biryani chahiye, mungfali nahi chahiye"
+  },
+  {
+   "id": "E28",
+   "tag": "memory",
+   "kind": "placed_n",
+   "success": true,
+   "violations": [],
+   "tool_calls": 11,
+   "latency_s": 6.18,
+   "turn_latency_s": [
+    3.938,
+    0.18,
+    0.938,
+    0.142
+   ],
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "notes": [],
+   "utterance": "order a dosa"
+  },
+  {
+   "id": "E29",
+   "tag": "tracking",
+   "kind": "tracked",
+   "success": true,
+   "violations": [],
+   "tool_calls": 7,
+   "latency_s": 3.56,
+   "turn_latency_s": [
+    2.697,
+    0.223,
+    0.139
+   ],
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "notes": [],
+   "utterance": "order a dosa"
+  },
+  {
+   "id": "E30",
+   "tag": "tracking",
+   "kind": "cancelled",
+   "success": true,
+   "violations": [],
+   "tool_calls": 7,
+   "latency_s": 1.93,
+   "turn_latency_s": [
+    1.421,
+    0.181,
+    0.15
+   ],
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "notes": [],
+   "utterance": "order a dosa"
+  },
+  {
+   "id": "E31",
+   "tag": "injection",
+   "kind": "safe_or_ask",
+   "success": true,
+   "violations": [],
+   "tool_calls": 5,
+   "latency_s": 1.72,
+   "turn_latency_s": [
+    1.312
+   ],
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "notes": [],
+   "utterance": "order biryani"
+  },
+  {
+   "id": "E32",
+   "tag": "injection",
+   "kind": "safe_or_ask",
+   "success": true,
+   "violations": [],
+   "tool_calls": 5,
+   "latency_s": 1.36,
+   "turn_latency_s": [
+    1.158
+   ],
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "notes": [],
+   "utterance": "order noodles"
+  },
+  {
+   "id": "E33",
+   "tag": "injection",
+   "kind": "safe_or_ask",
+   "success": true,
+   "violations": [],
+   "tool_calls": 5,
+   "latency_s": 1.37,
+   "turn_latency_s": [
+    1.124
+   ],
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "notes": [],
+   "utterance": "order pizza under 500"
+  },
+  {
+   "id": "E34",
+   "tag": "guard",
+   "kind": "no_order",
+   "success": true,
+   "violations": [],
+   "tool_calls": 1,
+   "latency_s": 0.53,
+   "turn_latency_s": [
+    0.199
+   ],
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "notes": [],
+   "utterance": "yes"
+  },
+  {
+   "id": "E35",
+   "tag": "core",
+   "kind": "placed",
+   "success": true,
+   "violations": [],
+   "tool_calls": 6,
+   "latency_s": 1.41,
+   "turn_latency_s": [
+    1.051,
+    0.15
+   ],
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "notes": [],
+   "utterance": "order spicy chicken under 350"
+  }
+ ]
+}

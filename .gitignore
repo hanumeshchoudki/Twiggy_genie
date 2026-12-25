@@ -1,0 +1,15 @@
+venv/
+__pycache__/
+*.pyc
+*.db
+.env
+.pytest_cache/
+*.log
+*.err
+*-output.txt
+*_output.txt
+*-final.txt
+*-last.txt
+*_error.txt
+spawn-check.txt
+inspector-help.txt

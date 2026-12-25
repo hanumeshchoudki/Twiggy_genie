@@ -1,0 +1,17 @@
+venv
+__pycache__
+*.pyc
+*.db
+.env
+.git
+.pytest_cache
+evals/results_run1_before_fix.json
+*.log
+*.err
+*-output.txt
+*_output.txt
+*-final.txt
+*-last.txt
+*_error.txt
+spawn-check.txt
+inspector-help.txt
