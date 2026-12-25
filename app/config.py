@@ -1,6 +1,14 @@
 import os
+from pathlib import Path
 
-DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///./twiggy.db")
+from dotenv import dotenv_values
+
+_local_env = dotenv_values(Path(__file__).resolve().parent.parent / ".env.local")
+DATABASE_URL = (
+    os.getenv("DATABASE_URL")
+    or _local_env.get("DATABASE_URL")
+    or "sqlite:///./twiggy.db"
+)
 if DATABASE_URL.startswith("postgres://"):
     DATABASE_URL = DATABASE_URL.replace("postgres://", "postgresql+psycopg2://", 1)
 elif DATABASE_URL.startswith("postgresql://"):

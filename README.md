@@ -94,7 +94,7 @@ python -m evals.fuzz --spawn --n 400
 | Task success (35 intents) | 33/35 | **35/35** |
 | Constraint violations (ground-truth oracle) | **1 real** (E14) | **0** |
 | Avg tool calls / intent | 5.8 | 5.8 (includes the one `view_cart` sync per session) |
-| Avg / p95 latency per turn | 0.09 s / 0.20 s | 0.10 s / 0.25 s (local, SQLite, no LLM) |
+| Avg / p95 latency per turn | 0.09 s / 0.20 s | 0.746 s / 1.767 s (latest local run, rule brain) |
 | Cost | $0 | $0 (rule brain). LLM mode reports tokens and USD in the same script |
 | Bonus extension (40 intents) | first pass: 36/40, 1 violation | **40/40, 0 violations** |
 
@@ -134,6 +134,8 @@ fields are treated as *unknown* (unsafe for allergic users). Edit `ALIASES` if a
 The fuzzer/evals need `data/truth.json`; with the real data run them with `--only`-style intents and your own expectations.
 
 ## Deploy
+For local development, the Neon CLI stores credentials in `.env.local`; the FastAPI config reads its `DATABASE_URL` when no process environment variable is set. `.env.local` is excluded from Git and Docker. Render does not read your local files, so copy the connection string from Neon Console into the Render service's `DATABASE_URL` environment variable.
+
 ### Render (Blueprint)
 1. Push the project to the GitHub repository you want to deploy, then create a Render Blueprint from that repository; Render will read `render.yaml` and build the Docker image.
 2. Provide `DATABASE_URL` in the Render dashboard using a managed PostgreSQL database (for example Neon or Supabase). Keep the connection string in Render's environment settings, never in Git. `LLM_API_KEY` is optional; without it the app uses the rule-based Genie.

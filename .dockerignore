@@ -1,8 +1,10 @@
 venv
+node_modules
 __pycache__
 *.pyc
 *.db
 .env
+.env.local
 .git
 .pytest_cache
 evals/results_run1_before_fix.json
