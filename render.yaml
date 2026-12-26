@@ -12,7 +12,7 @@ services:
       - key: LLM_BASE_URL
         value: https://api.groq.com/openai/v1
       - key: LLM_MODEL
-        value: llama-3.3-70b-versatile
+        value: openai/gpt-oss-120b
       - key: MCP_URL
         value: http://127.0.0.1:10000/mcp
       - key: PORT

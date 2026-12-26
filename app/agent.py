@@ -343,6 +343,8 @@ class Genie:
         s = self.s
         c = parse(text)
         low = text.lower()
+        if re.fullmatch(r"(?:hi+|hello+|hey+|hiya|yo)(?:\s+there)?[.!?]*", low.strip()):
+            return await self.say("Hi! What would you like to eat today?")
         # ---- pending question answers
         if s.pending_question:
             q = s.pending_question
@@ -499,6 +501,11 @@ class Genie:
             override = {"max_price": None} if key == "max_price" else {"max_eta": None} if key == "max_eta" else {"min_spice": None} if key == "min_spice" else {"dish_query": None} if key == "dish_query" else {"cuisine": None}
             alt = await self.search(cons, per_dish, extra, diet, **override)
             if alt["restaurants"]:
+                if key == "dish_query" and not ex:
+                    return await self.say(
+                        f"I couldn't find {cons['dish_query']} on the available menus. "
+                        "What dish or cuisine would you like instead?"
+                    )
                 a = alt["restaurants"][0]
                 d = a["best_dishes"][0]
                 relaxed = {k: v for k, v in cons.items() if k != key}

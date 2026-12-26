@@ -23,7 +23,7 @@ MAX_QTY_PER_ITEM = 25
 
 LLM_BASE_URL = os.getenv("LLM_BASE_URL", "https://api.groq.com/openai/v1")
 LLM_API_KEY = os.getenv("LLM_API_KEY", "")
-LLM_MODEL = os.getenv("LLM_MODEL", "llama-3.3-70b-versatile")
+LLM_MODEL = os.getenv("LLM_MODEL", "openai/gpt-oss-120b")
 LLM_PRICE_IN = float(os.getenv("LLM_PRICE_IN", "0.59"))
 LLM_PRICE_OUT = float(os.getenv("LLM_PRICE_OUT", "0.79"))
 MCP_URL = os.getenv("MCP_URL", f"http://127.0.0.1:{os.getenv('PORT', '8000')}/mcp")

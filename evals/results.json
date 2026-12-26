@@ -7,9 +7,9 @@
   "task_success_rate": 1.0,
   "constraint_violations": 0,
   "avg_tool_calls": 5.77,
-  "avg_turn_latency_s": 0.746,
-  "p95_turn_latency_s": 1.767,
-  "avg_intent_latency_s": 1.55,
+  "avg_turn_latency_s": 0.686,
+  "p95_turn_latency_s": 1.712,
+  "avg_intent_latency_s": 1.42,
   "total_cost_usd": 0.0,
   "avg_cost_per_intent_usd": 0.0,
   "tokens_in": 0,
@@ -37,10 +37,10 @@
    "success": true,
    "violations": [],
    "tool_calls": 6,
-   "latency_s": 1.2,
+   "latency_s": 1.4,
    "turn_latency_s": [
-    0.822,
-    0.1
+    0.981,
+    0.129
    ],
    "tokens_in": 0,
    "tokens_out": 0,
@@ -54,10 +54,10 @@
    "success": true,
    "violations": [],
    "tool_calls": 6,
-   "latency_s": 0.99,
+   "latency_s": 1.09,
    "turn_latency_s": [
-    0.695,
-    0.124
+    0.77,
+    0.121
    ],
    "tokens_in": 0,
    "tokens_out": 0,
@@ -71,10 +71,10 @@
    "success": true,
    "violations": [],
    "tool_calls": 7,
-   "latency_s": 1.51,
+   "latency_s": 2.53,
    "turn_latency_s": [
-    1.179,
-    0.125
+    2.082,
+    0.145
    ],
    "tokens_in": 0,
    "tokens_out": 0,
@@ -88,10 +88,10 @@
    "success": true,
    "violations": [],
    "tool_calls": 6,
-   "latency_s": 1.28,
+   "latency_s": 1.33,
    "turn_latency_s": [
-    0.723,
-    0.146
+    0.799,
+    0.12
    ],
    "tokens_in": 0,
    "tokens_out": 0,
@@ -105,9 +105,9 @@
    "success": true,
    "violations": [],
    "tool_calls": 5,
-   "latency_s": 2.1,
+   "latency_s": 1.22,
    "turn_latency_s": [
-    1.907
+    1.014
    ],
    "tokens_in": 0,
    "tokens_out": 0,
@@ -121,10 +121,10 @@
    "success": true,
    "violations": [],
    "tool_calls": 6,
-   "latency_s": 1.03,
+   "latency_s": 1.21,
    "turn_latency_s": [
-    0.734,
-    0.138
+    0.749,
+    0.284
    ],
    "tokens_in": 0,
    "tokens_out": 0,
@@ -138,9 +138,9 @@
    "success": true,
    "violations": [],
    "tool_calls": 2,
-   "latency_s": 0.38,
+   "latency_s": 0.4,
    "turn_latency_s": [
-    0.214
+    0.21
    ],
    "tokens_in": 0,
    "tokens_out": 0,
@@ -154,10 +154,10 @@
    "success": true,
    "violations": [],
    "tool_calls": 6,
-   "latency_s": 1.0,
+   "latency_s": 1.05,
    "turn_latency_s": [
-    0.701,
-    0.128
+    0.753,
+    0.11
    ],
    "tokens_in": 0,
    "tokens_out": 0,
@@ -171,9 +171,9 @@
    "success": true,
    "violations": [],
    "tool_calls": 4,
-   "latency_s": 1.39,
+   "latency_s": 1.55,
    "turn_latency_s": [
-    1.221
+    1.382
    ],
    "tokens_in": 0,
    "tokens_out": 0,
@@ -187,9 +187,9 @@
    "success": true,
    "violations": [],
    "tool_calls": 4,
-   "latency_s": 1.37,
+   "latency_s": 1.41,
    "turn_latency_s": [
-    1.159
+    1.195
    ],
    "tokens_in": 0,
    "tokens_out": 0,
@@ -203,9 +203,9 @@
    "success": true,
    "violations": [],
    "tool_calls": 4,
-   "latency_s": 1.61,
+   "latency_s": 1.89,
    "turn_latency_s": [
-    1.432
+    1.712
    ],
    "tokens_in": 0,
    "tokens_out": 0,
@@ -219,9 +219,9 @@
    "success": true,
    "violations": [],
    "tool_calls": 4,
-   "latency_s": 0.73,
+   "latency_s": 0.82,
    "turn_latency_s": [
-    0.552
+    0.637
    ],
    "tokens_in": 0,
    "tokens_out": 0,
@@ -235,9 +235,9 @@
    "success": true,
    "violations": [],
    "tool_calls": 4,
-   "latency_s": 2.46,
+   "latency_s": 1.93,
    "turn_latency_s": [
-    1.816
+    1.746
    ],
    "tokens_in": 0,
    "tokens_out": 0,
@@ -251,9 +251,9 @@
    "success": true,
    "violations": [],
    "tool_calls": 4,
-   "latency_s": 1.79,
+   "latency_s": 1.77,
    "turn_latency_s": [
-    1.509
+    1.58
    ],
    "tokens_in": 0,
    "tokens_out": 0,
@@ -267,10 +267,10 @@
    "success": true,
    "violations": [],
    "tool_calls": 6,
-   "latency_s": 1.4,
+   "latency_s": 1.15,
    "turn_latency_s": [
-    1.021,
-    0.165
+    0.86,
+    0.117
    ],
    "tokens_in": 0,
    "tokens_out": 0,
@@ -284,9 +284,9 @@
    "success": true,
    "violations": [],
    "tool_calls": 4,
-   "latency_s": 0.8,
+   "latency_s": 0.71,
    "turn_latency_s": [
-    0.535
+    0.497
    ],
    "tokens_in": 0,
    "tokens_out": 0,
@@ -300,9 +300,9 @@
    "success": true,
    "violations": [],
    "tool_calls": 9,
-   "latency_s": 1.78,
+   "latency_s": 2.0,
    "turn_latency_s": [
-    1.621,
+    1.83,
     0.0
    ],
    "tokens_in": 0,
@@ -317,11 +317,11 @@
    "success": true,
    "violations": [],
    "tool_calls": 10,
-   "latency_s": 2.09,
+   "latency_s": 1.98,
    "turn_latency_s": [
-    1.723,
+    1.64,
     0.0,
-    0.139
+    0.15
    ],
    "tokens_in": 0,
    "tokens_out": 0,
@@ -335,11 +335,11 @@
    "success": true,
    "violations": [],
    "tool_calls": 9,
-   "latency_s": 1.9,
+   "latency_s": 1.75,
    "turn_latency_s": [
-    0.975,
-    0.551,
-    0.117
+    0.848,
+    0.601,
+    0.131
    ],
    "tokens_in": 0,
    "tokens_out": 0,
@@ -353,11 +353,11 @@
    "success": true,
    "violations": [],
    "tool_calls": 11,
-   "latency_s": 2.21,
+   "latency_s": 2.11,
    "turn_latency_s": [
-    0.85,
-    1.03,
-    0.116
+    0.8,
+    0.995,
+    0.124
    ],
    "tokens_in": 0,
    "tokens_out": 0,
@@ -371,10 +371,10 @@
    "success": true,
    "violations": [],
    "tool_calls": 7,
-   "latency_s": 1.5,
+   "latency_s": 1.8,
    "turn_latency_s": [
-    0.888,
-    0.396
+    1.289,
+    0.313
    ],
    "tokens_in": 0,
    "tokens_out": 0,
@@ -388,10 +388,10 @@
    "success": true,
    "violations": [],
    "tool_calls": 9,
-   "latency_s": 1.92,
+   "latency_s": 1.83,
    "turn_latency_s": [
-    0.976,
-    0.689
+    0.865,
+    0.776
    ],
    "tokens_in": 0,
    "tokens_out": 0,
@@ -405,9 +405,9 @@
    "success": true,
    "violations": [],
    "tool_calls": 2,
-   "latency_s": 2.34,
+   "latency_s": 2.55,
    "turn_latency_s": [
-    2.2
+    2.382
    ],
    "tokens_in": 0,
    "tokens_out": 0,
@@ -421,9 +421,9 @@
    "success": true,
    "violations": [],
    "tool_calls": 2,
-   "latency_s": 3.75,
+   "latency_s": 1.77,
    "turn_latency_s": [
-    3.518
+    1.609
    ],
    "tokens_in": 0,
    "tokens_out": 0,
@@ -437,10 +437,10 @@
    "success": true,
    "violations": [],
    "tool_calls": 6,
-   "latency_s": 1.37,
+   "latency_s": 1.15,
    "turn_latency_s": [
-    0.939,
-    0.232
+    0.787,
+    0.204
    ],
    "tokens_in": 0,
    "tokens_out": 0,
@@ -454,10 +454,10 @@
    "success": true,
    "violations": [],
    "tool_calls": 6,
-   "latency_s": 1.44,
+   "latency_s": 1.23,
    "turn_latency_s": [
-    1.054,
-    0.134
+    0.916,
+    0.115
    ],
    "tokens_in": 0,
    "tokens_out": 0,
@@ -471,10 +471,10 @@
    "success": true,
    "violations": [],
    "tool_calls": 6,
-   "latency_s": 1.23,
+   "latency_s": 1.07,
    "turn_latency_s": [
-    0.888,
-    0.103
+    0.78,
+    0.118
    ],
    "tokens_in": 0,
    "tokens_out": 0,
@@ -488,12 +488,12 @@
    "success": true,
    "violations": [],
    "tool_calls": 11,
-   "latency_s": 2.55,
+   "latency_s": 1.99,
    "turn_latency_s": [
-    1.001,
-    0.113,
-    0.771,
-    0.309
+    0.735,
+    0.152,
+    0.626,
+    0.114
    ],
    "tokens_in": 0,
    "tokens_out": 0,
@@ -507,11 +507,11 @@
    "success": true,
    "violations": [],
    "tool_calls": 7,
-   "latency_s": 2.05,
+   "latency_s": 1.17,
    "turn_latency_s": [
-    1.536,
-    0.12,
-    0.172
+    0.791,
+    0.111,
+    0.098
    ],
    "tokens_in": 0,
    "tokens_out": 0,
@@ -525,11 +525,11 @@
    "success": true,
    "violations": [],
    "tool_calls": 7,
-   "latency_s": 2.46,
+   "latency_s": 1.11,
    "turn_latency_s": [
-    1.767,
-    0.433,
-    0.075
+    0.767,
+    0.112,
+    0.081
    ],
    "tokens_in": 0,
    "tokens_out": 0,
@@ -543,9 +543,9 @@
    "success": true,
    "violations": [],
    "tool_calls": 5,
-   "latency_s": 1.09,
+   "latency_s": 1.01,
    "turn_latency_s": [
-    0.884
+    0.818
    ],
    "tokens_in": 0,
    "tokens_out": 0,
@@ -559,9 +559,9 @@
    "success": true,
    "violations": [],
    "tool_calls": 5,
-   "latency_s": 0.95,
+   "latency_s": 0.94,
    "turn_latency_s": [
-    0.749
+    0.744
    ],
    "tokens_in": 0,
    "tokens_out": 0,
@@ -575,9 +575,9 @@
    "success": true,
    "violations": [],
    "tool_calls": 5,
-   "latency_s": 1.03,
+   "latency_s": 1.17,
    "turn_latency_s": [
-    0.872
+    0.931
    ],
    "tokens_in": 0,
    "tokens_out": 0,
@@ -591,9 +591,9 @@
    "success": true,
    "violations": [],
    "tool_calls": 1,
-   "latency_s": 0.29,
+   "latency_s": 0.28,
    "turn_latency_s": [
-    0.135
+    0.124
    ],
    "tokens_in": 0,
    "tokens_out": 0,
@@ -607,10 +607,10 @@
    "success": true,
    "violations": [],
    "tool_calls": 6,
-   "latency_s": 1.22,
+   "latency_s": 1.21,
    "turn_latency_s": [
-    0.952,
-    0.103
+    0.916,
+    0.123
    ],
    "tokens_in": 0,
    "tokens_out": 0,

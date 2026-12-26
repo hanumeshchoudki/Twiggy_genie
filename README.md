@@ -69,7 +69,7 @@ flow. I did not click through Inspector/Cursor/Claude Desktop myself, so do that
 | Agent (20) | streaming chat, visible tool-call trace, live cart ticket, multi-turn edits ("make it two", "swap the paneer for something less spicy", remove, add), **one** clarifying question only when it changes the result, preview + explicit yes before ordering. Agent-level guard: the LLM cannot call `place_order` before a preview and a user yes; the id is injected by code. |
 | Guardrails (15) | see below. |
 | Evals (10) | `evals/run_evals.py` (35 intents) + `evals/fuzz.py` (800+ generated attacks, ground-truth oracle). |
-| Engineering (10) | 38 tests, Dockerfile, render.yaml, ARCHITECTURE.md, typed pydantic schemas, audit ledger. |
+| Engineering (10) | 49 tests, Dockerfile, render.yaml, ARCHITECTURE.md, typed pydantic schemas, audit ledger. |
 | Bonus | Hinglish (parser + replies), voice in/out (browser Web Speech API), time-of-day suggestions, preference memory ("your usual"), live tracking pushed into the chat. Shared group orders, weather suggestions and why-not proofs are included. |
 
 ### Guardrails (all in code)
@@ -94,7 +94,7 @@ python -m evals.fuzz --spawn --n 400
 | Task success (35 intents) | 33/35 | **35/35** |
 | Constraint violations (ground-truth oracle) | **1 real** (E14) | **0** |
 | Avg tool calls / intent | 5.8 | 5.8 (includes the one `view_cart` sync per session) |
-| Avg / p95 latency per turn | 0.09 s / 0.20 s | 0.746 s / 1.767 s (latest local run, rule brain) |
+| Avg / p95 latency per turn | 0.09 s / 0.20 s | 0.686 s / 1.712 s (latest local run, rule brain) |
 | Cost | $0 | $0 (rule brain). LLM mode reports tokens and USD in the same script |
 | Bonus extension (40 intents) | first pass: 36/40, 1 violation | **40/40, 0 violations** |
 
@@ -121,7 +121,7 @@ of hidden ingredients is the residual risk: that is why unknown data is unsafe a
 ```bash
 export LLM_API_KEY=...                                   # Groq / Gemini / OpenRouter (OpenAI-compatible, tool calling)
 export LLM_BASE_URL=https://api.groq.com/openai/v1       # Gemini: https://generativelanguage.googleapis.com/v1beta/openai/
-export LLM_MODEL=llama-3.3-70b-versatile
+export LLM_MODEL=openai/gpt-oss-120b
 python -m evals.run_evals --spawn --brain llm            # reports tokens and USD
 ```
 **Not tested here**: I had no API key in my environment, so the LLM brain (streaming tool-call parsing, prompt) is written but unrun. Run the
@@ -151,7 +151,7 @@ app/mcp_server.py  19 typed tools   |  app/asgi_auth.py  bearer middleware  |  a
 app/agent.py       Genie: MCP client, guards, rule brain (EN/Hinglish) and LLM brain
 web/index.html     chat UI: tool trace, kitchen-ticket cart, safety shield, live tracking, voice, weather, group, account UI
 web/group.html     mobile shared-link group ordering page
-evals/             run_evals.py, fuzz.py, intents.json, results*.json      tests/   47 tests
+evals/             run_evals.py, fuzz.py, intents.json, results*.json      tests/   49 tests
 data/              generate_dataset.py + synthetic restaurants/dishes (JSON + CSV) + truth.json
 ```
 ## Known limits

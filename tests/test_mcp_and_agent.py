@@ -91,6 +91,23 @@ def test_agent_clarifies_once_when_ambiguous(base, make_user):
     assert "?" in r["texts"][0] and "add_to_cart" not in tools_of(r)
 
 
+def test_agent_greeting_does_not_search_for_a_dish(base, make_user):
+    tok, _ = make_user()
+    r = talk(base, tok, ["hii"])
+    assert "hi" in r["texts"][0].lower()
+    assert "search_restaurants" not in tools_of(r)
+
+
+def test_agent_unknown_dish_does_not_suggest_unrelated_order(base, make_user):
+    tok, hdr = make_user()
+    r = talk(base, tok, ["curd rice", "mashroom biriyani", "hii"])
+    assert "couldn't find" in r["texts"][1].lower()
+    assert "paneer butter masala" not in r["texts"][1].lower()
+    assert "hi" in r["texts"][2].lower()
+    assert tools_of(r).count("search_restaurants") == 3
+    assert httpx.get(base + "/api/orders", headers=hdr).json()["orders"] == []
+
+
 def test_agent_explains_blocked_allergen_dish(base, make_user):
     tok, hdr = make_user(diet="nonveg", allergens=["peanut"])
     r = talk(base, tok, ["order chicken satay"])
