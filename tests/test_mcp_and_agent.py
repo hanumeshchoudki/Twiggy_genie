@@ -98,6 +98,22 @@ def test_agent_greeting_does_not_search_for_a_dish(base, make_user):
     assert "search_restaurants" not in tools_of(r)
 
 
+def test_agent_menu_request_shows_a_safe_menu_instead_of_searching_for_menu(base, make_user):
+    tok, hdr = make_user(diet="veg", allergens=["peanut"])
+    r = talk(base, tok, ["menu please", "show me a menu"])
+    calls = [e for e in r["events"] if e["type"] == "tool_call"]
+    searches = [e for e in calls if e["name"] == "search_restaurants"]
+    assert len(searches) == 2
+    assert all("dish_query" not in e["args"] for e in searches)
+    assert [e["name"] for e in calls].count("get_menu") == 2
+    assert all("menu" in text.lower() and "₹" in text for text in r["texts"])
+    assert "add_to_cart" not in tools_of(r) and "place_order" not in tools_of(r)
+    restaurant_id = next(e["args"]["restaurant_id"] for e in calls if e["name"] == "get_menu")
+    menu = httpx.get(f"{base}/api/restaurants/{restaurant_id}/menu", headers=hdr).json()
+    unsafe_names = [dish["name"].lower() for dish in menu["dishes"] if not dish["safe"]]
+    assert all(name not in r["texts"][0].lower() for name in unsafe_names)
+
+
 def test_agent_unknown_dish_does_not_suggest_unrelated_order(base, make_user):
     tok, hdr = make_user()
     r = talk(base, tok, ["curd rice", "mashroom biriyani", "hii"])

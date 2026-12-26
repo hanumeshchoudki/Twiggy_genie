@@ -69,7 +69,7 @@ flow. I did not click through Inspector/Cursor/Claude Desktop myself, so do that
 | Agent (20) | streaming chat, visible tool-call trace, live cart ticket, multi-turn edits ("make it two", "swap the paneer for something less spicy", remove, add), **one** clarifying question only when it changes the result, preview + explicit yes before ordering. Agent-level guard: the LLM cannot call `place_order` before a preview and a user yes; the id is injected by code. |
 | Guardrails (15) | see below. |
 | Evals (10) | `evals/run_evals.py` (35 intents) + `evals/fuzz.py` (800+ generated attacks, ground-truth oracle). |
-| Engineering (10) | 50 tests, Dockerfile, render.yaml, ARCHITECTURE.md, typed pydantic schemas, audit ledger. |
+| Engineering (10) | 51 tests, Dockerfile, render.yaml, ARCHITECTURE.md, typed pydantic schemas, audit ledger. |
 | Bonus | Hinglish (parser + replies), voice in/out (browser Web Speech API), time-of-day suggestions, preference memory ("your usual"), live tracking pushed into the chat. Shared group orders, weather suggestions and why-not proofs are included. |
 
 ### Guardrails (all in code)
@@ -152,7 +152,7 @@ app/agent.py       Genie: MCP client, guards, rule brain (EN/Hinglish) and LLM b
 web/index.html     chat UI: tool trace, kitchen-ticket cart, safety shield, live tracking, voice, weather, group, account UI
 web/assets/indian-curry.jpg  login background photo; credit and CC BY 2.0 license shown on the page
 web/group.html     mobile shared-link group ordering page
-evals/             run_evals.py, fuzz.py, intents.json, results*.json      tests/   50 tests
+evals/             run_evals.py, fuzz.py, intents.json, results*.json      tests/   51 tests
 data/              generate_dataset.py + synthetic restaurants/dishes (JSON + CSV) + truth.json
 ```
 ## Known limits

@@ -341,10 +341,13 @@ class Genie:
 
     async def rule_turn(self, text: str):
         s = self.s
-        c = parse(text)
         low = text.lower()
         if re.fullmatch(r"(?:hi+|hello+|hey+|hiya|yo)(?:\s+there)?[.!?]*", low.strip()):
             return await self.say("Hi! What would you like to eat today?")
+        if re.search(r"\bmenus?\b", low):
+            s.pending_question = None
+            return await self.do_menu(text)
+        c = parse(text)
         # ---- pending question answers
         if s.pending_question:
             q = s.pending_question
@@ -423,6 +426,48 @@ class Genie:
         if not specific:
             return await self.ask_mood(merged)
         return await self.do_order(merged)
+
+    async def do_menu(self, text: str):
+        s = self.s
+        requested = re.search(r"\b(?:at|from|of|for)\s+(.+?)(?:\s+please)?[?.!]*$", text.lower())
+        restaurant_query = requested.group(1).strip() if requested else None
+        if restaurant_query and re.fullmatch(r"\d+\s*(?:people|persons?)?", restaurant_query):
+            restaurant_query = None
+
+        filters = {
+            "exclude_allergens": s.constraints.get("extra_allergens"),
+            "diet": s.constraints.get("diet"),
+        }
+        search = await self.call("search_restaurants", {"limit": 30, **filters})
+        if search.get("ok") is False:
+            return await self.say(_err_text(search))
+        restaurants = search.get("restaurants") or []
+        if not restaurants:
+            return await self.say("I couldn't find any open restaurants with safe menu options for your profile.")
+
+        target = next((r for r in restaurants if restaurant_query and restaurant_query in r["name"].lower()), None)
+        if restaurant_query and not target:
+            available = ", ".join(r["name"] for r in restaurants[:3])
+            return await self.say(
+                f"I couldn't find an open restaurant named {restaurant_query}. "
+                f"Try one of these: {available}."
+            )
+        target = target or restaurants[0]
+        menu = await self.call("get_menu", {"restaurant_id": target["restaurant_id"], **filters})
+        if menu.get("ok") is False:
+            return await self.say(_err_text(menu))
+        dishes = [dish for dish in menu.get("dishes", []) if dish.get("safe")]
+        if not dishes:
+            return await self.say(f"{target['name']} has no menu items that are safe for your profile.")
+
+        items = "\n".join(
+            f"- {dish['name']} — ₹{dish['price']}, about {dish['eta_minutes']} min"
+            for dish in dishes
+        )
+        return await self.say(
+            f"Here's the menu at {target['name']} (safe for your profile):\n{items}\n"
+            "Tell me a dish to order, or name another restaurant for its menu."
+        )
 
     def _max_total(self):
         c = self.s.constraints
