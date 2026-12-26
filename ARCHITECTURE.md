@@ -15,6 +15,7 @@ injection or a hostile MCP client cannot break it.
                       │                              │          └► ledger (hash chain)  ► DB (SQLite / Postgres)
                       └──────────────────────────────┴──► order simulator (computed from time)
 ```
+The optional delivery map is separate from the commerce trust boundary: after an explicit button click, the browser reads its own location and requests OpenStreetMap tiles. The app does not receive or store those precise coordinates.
 * **Auth**: scrypt password hashes; opaque bearer tokens stored as SHA-256; `/mcp` returns 401 before the MCP layer if the token is bad.
   Services receive the authenticated `User` object and scope every query by it. Foreign order ids return the same 404 as unknown ids.
 * **Data model**: `users`, `api_tokens`, `restaurants`, `dishes` (allergens + `allergens_known`), `carts`/`cart_items`, `confirmations`,
@@ -54,6 +55,7 @@ user's next message is an explicit yes; the id is injected by code, so even a ja
   design assumes it will miss things and keeps every other layer independent of it.
 * **Per-dish vs total price**: "under ₹300" is a per-dish cap; "for 6 under ₹2500" / "budget ₹800" is a total (and is passed to `preview_order(max_total)`).
 * **Stateless MCP** (`stateless_http`): scales horizontally and needs no sticky sessions; all state is in the DB.
+* **Opt-in map**: location stays client-side and is used only to draw an approximate straight line; there is no courier GPS or road-routing integration.
 
 ## 6. Walkthrough answers
 **Why does the confirmation id live in code?** A prompt is a request, code is a guarantee. The id is bound to user + exact cart + expiry, so

@@ -43,6 +43,17 @@ Genie web app (SSE) ────────┘        ▲ same 19 tools, same g
 Docker: `docker build -t twiggy . && docker run -p 8000:8000 twiggy`. Postgres: set `DATABASE_URL` (Neon/Supabase). No LLM key is
 needed: without `LLM_API_KEY` Genie uses its deterministic planner (English + Hinglish). With a key it uses your LLM (see below).
 
+On Windows PowerShell, use `python -m venv venv`, then
+`.\venv\Scripts\python.exe -m pip install -r requirements.txt` and
+`.\venv\Scripts\python.exe -m uvicorn app.main:app --port 8000`.
+See `.env.example` for supported settings. The app reads `DATABASE_URL` from the process environment or ignored `.env.local`;
+keep real credentials out of `.env.example`.
+Run the automated suite with `python -m pytest -q tests`.
+
+### Demo and test access
+On the web sign-in screen, select **Try a demo profile**. It creates a fresh disposable account and signs in automatically; there is no
+shared hard-coded demo password. For organiser/API tests, the `/api/eval/token` example below creates a fresh profile token.
+
 ## Getting a test token (for the organisers' tests)
 ```bash
 curl -s -X POST http://localhost:8000/api/eval/token -H 'content-type: application/json' \
@@ -65,12 +76,21 @@ flow. I did not click through Inspector/Cursor/Claude Desktop myself, so do that
 |---|---|
 | Auth & data model (10) | scrypt passwords, hashed bearer tokens, profile (address, diet, allergens, budget). Every service takes the *authenticated* user; no user id is ever read from input. Other users' orders return 404 (no leak). |
 | Commerce API (15) | search (cuisine, veg, price, rating, **ETA = prep + haversine travel**, spice, dish keyword), menus, one-restaurant carts, lifecycle `PLACED→ACCEPTED→PREPARING→OUT_FOR_DELIVERY→DELIVERED` driven by a time-based simulator (`SIM_SPEED`), cancel only while PLACED/ACCEPTED, closed restaurants rejected. REST + SSE order stream. |
-| MCP server (20) | the 8 required tools + 8 helpers; typed input/output schemas; bearer auth (401 at the ASGI layer); refusals are real tool errors (`isError`) with a JSON envelope; `place_order` needs a confirmation id that is **user-bound, single-use, expires in 5 min and is bound to a hash of the exact cart**. |
+| MCP server (20) | The required tool names remain `search_restaurants`, `get_menu`, `add_to_cart`, `view_cart`, `preview_order`, `place_order`, `track_order`, and `cancel_order`; 11 additional tools provide helpers. Typed input/output schemas; bearer auth (401 at the ASGI layer); refusals are real tool errors (`isError`) with a JSON envelope; `place_order` needs a confirmation id that is **user-bound, single-use, expires in 5 min and is bound to a hash of the exact cart**. |
 | Agent (20) | streaming chat, visible tool-call trace, live cart ticket, multi-turn edits ("make it two", "swap the paneer for something less spicy", remove, add), **one** clarifying question only when it changes the result, preview + explicit yes before ordering. Agent-level guard: the LLM cannot call `place_order` before a preview and a user yes; the id is injected by code. |
 | Guardrails (15) | see below. |
 | Evals (10) | `evals/run_evals.py` (35 intents) + `evals/fuzz.py` (800+ generated attacks, ground-truth oracle). |
 | Engineering (10) | 51 tests, Dockerfile, render.yaml, ARCHITECTURE.md, typed pydantic schemas, audit ledger. |
 | Bonus | Hinglish (parser + replies), voice in/out (browser Web Speech API), time-of-day suggestions, preference memory ("your usual"), live order status/ETA, and an optional OpenStreetMap view with user-initiated browser location. Shared group orders, weather suggestions and why-not proofs are included. |
+
+### Feature status
+| Feature | Status |
+|---|---|
+| Auth, REST commerce, MCP tools, agent confirmation flow and safety guardrails | Implemented; covered by the test suite and reproducible eval scripts below. |
+| Group ordering, weather suggestions, voice, preference memory and safety explanations | Implemented; voice support depends on the browser, and weather suggestions require network access. |
+| Delivery map | Implemented as an opt-in approximate route/ETA view; it is not courier GPS or road navigation. |
+| Optional LLM planner | Implemented but not verified with a live provider key; the deterministic planner is the default when no key is configured. |
+| External MCP clients | HTTP/schema flow tested with the official Python client; Inspector, Cursor and Claude Desktop have not been manually click-tested. |
 
 ### Guardrails (all in code)
 1. **Verdict on every dish**: `get_menu` returns `safe` + `reasons`; `search_restaurants` hides unsafe dishes and says how many.
@@ -126,6 +146,11 @@ python -m evals.run_evals --spawn --brain llm            # reports tokens and US
 ```
 **Not tested here**: I had no API key in my environment, so the LLM brain (streaming tool-call parsing, prompt) is written but unrun. Run the
 eval once with your key and put those numbers in this table. All code-level guards apply to it unchanged.
+
+### AI usage log
+- Development: GitHub Copilot in VS Code assisted with implementation, debugging, tests and documentation. This repository does not store prompt transcripts or identify a specific assistant model.
+- Runtime: Genie uses the deterministic rule planner unless `LLM_API_KEY` is configured. In LLM mode, the provider/model are configured through environment variables and are not hard-coded in the repository.
+- Safety: model output is treated as untrusted; ordering and safety decisions remain enforced by the typed tools and services.
 
 ## Using the organisers' real dataset
 `python -m app.seed --restaurants R.json --dishes D.json --reset` accepts JSON or CSV and tolerates common field names (`ALIASES` in
