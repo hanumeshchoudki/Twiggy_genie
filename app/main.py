@@ -4,7 +4,6 @@ from pathlib import Path
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
-from fastapi.staticfiles import StaticFiles
 
 from .api import router
 from .asgi_auth import MCPAuthMiddleware
@@ -53,5 +52,4 @@ def index():
 def group_page(code: str):
     return FileResponse(WEB / "group.html")
 
-app.mount("/assets", StaticFiles(directory=WEB / "assets"), name="assets")
 app.mount("/", MCPAuthMiddleware(mcp_app))  # POST /mcp  (Streamable HTTP, bearer token required)

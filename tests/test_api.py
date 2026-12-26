@@ -20,15 +20,12 @@ def post(base, hdr, path, **json):
     return httpx.post(base + path, headers=hdr, json=json)
 
 
-def test_landing_photo_is_public(base):
+def test_landing_page_has_no_curry_photo(base):
     page = httpx.get(base + "/")
-    photo = httpx.get(base + "/assets/indian-curry.jpg")
 
     assert page.status_code == 200
-    assert "/assets/indian-curry.jpg" in page.text and "CC BY 2.0" in page.text
-    assert photo.status_code == 200
-    assert photo.headers["content-type"].startswith("image/jpeg")
-    assert photo.content.startswith(b"\xff\xd8\xff")
+    assert "/assets/indian-curry.jpg" not in page.text
+    assert "CC BY 2.0" not in page.text
 
 
 def add(base, hdr, dish_id, qty=1):

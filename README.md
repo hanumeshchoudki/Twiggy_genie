@@ -150,7 +150,6 @@ app/services.py    search, cart, preview/place, simulator, ledger, usuals, sugge
 app/mcp_server.py  19 typed tools   |  app/asgi_auth.py  bearer middleware  |  app/api.py  REST + SSE + /api/chat
 app/agent.py       Genie: MCP client, guards, rule brain (EN/Hinglish) and LLM brain
 web/index.html     chat UI: tool trace, kitchen-ticket cart, safety shield, live tracking, voice, weather, group, account UI
-web/assets/indian-curry.jpg  login background photo; credit and CC BY 2.0 license shown on the page
 web/group.html     mobile shared-link group ordering page
 evals/             run_evals.py, fuzz.py, intents.json, results*.json      tests/   51 tests
 data/              generate_dataset.py + synthetic restaurants/dishes (JSON + CSV) + truth.json
