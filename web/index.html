@@ -175,16 +175,19 @@ aside h2{color:#26384D;font-size:13px;font-weight:700;margin-bottom:10px}
 .stamp-slots i{width:37px;height:37px;border:2px dashed #AAB7B0;border-radius:50%;background:#fff}
 .stamp-slots i.filled{border-style:solid;border-color:var(--line-green);background:#E4F8E8}
 .stamp-slots i.filled::after{content:"✓";display:grid;place-items:center;height:100%;color:#087C3A;font-style:normal;font-weight:800}
-.gate-taglines{grid-column:1/-1;display:flex;justify-content:center;gap:20px;margin-top:-6px;color:#526174;font-size:12px;font-weight:600}
-#gate{background:linear-gradient(145deg,#F9FBFC,#EAF5EE 70%,#E8F0F9)}
+.gate-taglines{grid-column:1/-1;display:flex;justify-content:center;gap:20px;margin-top:-6px;color:rgba(255,255,255,.9);font-size:12px;font-weight:600;text-shadow:0 1px 4px rgba(0,0,0,.55)}
+#gate{background:linear-gradient(105deg,rgba(7,18,13,.76),rgba(10,20,15,.4)),url("/assets/indian-curry.jpg") center/cover no-repeat}
 #gate::before{opacity:.075}
 #gate .auth-shell{width:min(980px,100%);grid-template-columns:1fr 480px;gap:30px}
-#gate .intro{color:#172B3B;text-shadow:none}
-#gate h1{color:#132A1A;font-size:clamp(30px,6vw,44px);font-weight:800}
+#gate .intro{color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.6)}
+#gate h1{color:#fff;font-size:clamp(30px,6vw,44px);font-weight:800}
+#gate .intro p{color:#fff}
 #gate .card{border-radius:24px;background:rgba(255,255,255,.97);border-color:#E4E9ED;box-shadow:0 22px 65px rgba(22,45,63,.15)}
 .tabs{border-color:#E8ECEF}.tab[aria-selected=true]{color:#087C3A}
 .card-actions .btn.go{min-height:48px;padding:12px 24px}
 .benefit-icon{flex:none}
+.image-credit{grid-column:1/-1;justify-self:end;margin-top:-8px;border-radius:999px;background:rgba(0,0,0,.38);padding:4px 9px;color:#fff;font-size:11px}
+.image-credit a{color:inherit;text-underline-offset:2px}
 .bottom-nav{display:none}
 .header-back:focus-visible,.btn:focus-visible,.lang:focus-visible,.composer-plus:focus-visible{outline:3px solid #06C755;outline-offset:2px}
 @keyframes msg-pop{from{opacity:.75;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
@@ -252,10 +255,10 @@ aside h2{color:#26384D;font-size:13px;font-weight:700;margin-bottom:10px}
   .stamp-slots i{background:#283443}
   .bottom-nav{border-color:#364353}
   .bottom-nav button{color:#D0D9E4}
-  #gate{background:linear-gradient(145deg,#17202B,#1D3328 70%,#1D2B3D)}
+  #gate{background:linear-gradient(105deg,rgba(6,12,10,.82),rgba(8,16,13,.52)),url("/assets/indian-curry.jpg") center/cover no-repeat}
   #gate .card{background:rgba(31,39,51,.98);border-color:#3A4858}
   #gate .intro,#gate h1{color:#F3F7FA}
-  .gate-taglines{color:#C0CBD6}
+  .gate-taglines{color:#E3EAF1}
   .field input,.field select,.opt{background:#263240!important;color:#F4F7FA;border-color:#465465!important}
   .tab{color:#D1D9E2}.tab[aria-selected=true]{color:#8CE4A7}
   .field label,.muted{color:#B4BFCC}
@@ -320,6 +323,7 @@ html[data-theme="dark"] .field input,html[data-theme="dark"] .field select,html[
     </div>
   </div>
   <div class="gate-taglines"><p>सुरक्षित भोजन, आसान ऑर्डर</p><p>ಸುರಕ್ಷಿತ ಊಟ, ಸುಲಭ ಆರ್ಡರ್</p></div>
+  <div class="image-credit">Photo: <a href="https://www.flickr.com/photos/71912190@N00/86713207" target="_blank" rel="noopener noreferrer">"Indian curry" by yajico</a> · <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener noreferrer">CC BY 2.0</a></div>
 </div></div>
 
 <div class="app">

@@ -20,6 +20,17 @@ def post(base, hdr, path, **json):
     return httpx.post(base + path, headers=hdr, json=json)
 
 
+def test_landing_photo_is_public(base):
+    page = httpx.get(base + "/")
+    photo = httpx.get(base + "/assets/indian-curry.jpg")
+
+    assert page.status_code == 200
+    assert "/assets/indian-curry.jpg" in page.text and "CC BY 2.0" in page.text
+    assert photo.status_code == 200
+    assert photo.headers["content-type"].startswith("image/jpeg")
+    assert photo.content.startswith(b"\xff\xd8\xff")
+
+
 def add(base, hdr, dish_id, qty=1):
     return post(base, hdr, "/api/cart/items", dish_id=dish_id, qty=qty)
 
