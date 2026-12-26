@@ -70,7 +70,7 @@ flow. I did not click through Inspector/Cursor/Claude Desktop myself, so do that
 | Guardrails (15) | see below. |
 | Evals (10) | `evals/run_evals.py` (35 intents) + `evals/fuzz.py` (800+ generated attacks, ground-truth oracle). |
 | Engineering (10) | 51 tests, Dockerfile, render.yaml, ARCHITECTURE.md, typed pydantic schemas, audit ledger. |
-| Bonus | Hinglish (parser + replies), voice in/out (browser Web Speech API), time-of-day suggestions, preference memory ("your usual"), live tracking pushed into the chat. Shared group orders, weather suggestions and why-not proofs are included. |
+| Bonus | Hinglish (parser + replies), voice in/out (browser Web Speech API), time-of-day suggestions, preference memory ("your usual"), live order status/ETA, and an optional OpenStreetMap view with user-initiated browser location. Shared group orders, weather suggestions and why-not proofs are included. |
 
 ### Guardrails (all in code)
 1. **Verdict on every dish**: `get_menu` returns `safe` + `reasons`; `search_restaurants` hides unsafe dishes and says how many.
@@ -156,4 +156,5 @@ data/              generate_dataset.py + synthetic restaurants/dishes (JSON + CS
 ```
 ## Known limits
 SQLite is single-writer; use Postgres in production. The order simulator is time-based (computed on read), not a background worker.
+The optional map shows an approximate straight-line route and the app ETA, not a live courier; location permission is requested only after the customer clicks the map button, and precise coordinates stay in the browser. OpenStreetMap receives map tile requests.
 The ontology is knowledge-engineered, not exhaustive. Weather lookup degrades to existing meal-period suggestions on network/API failure.

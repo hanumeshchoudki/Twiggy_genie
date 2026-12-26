@@ -135,6 +135,8 @@ class TrackOut(BaseModel):
     order_id: str
     status: Literal["PLACED", "ACCEPTED", "PREPARING", "OUT_FOR_DELIVERY", "DELIVERED", "CANCELLED"]
     restaurant: str
+    restaurant_lat: float
+    restaurant_lng: float
     total: int
     items: list[dict[str, Any]]
     eta_minutes: int

@@ -33,6 +33,7 @@ def test_mcp_tools_have_typed_schemas(base, make_user):
     core = {t.name: t for t in tools}
     assert core["place_order"].inputSchema["required"] == ["confirmation_id"]
     assert all(core[n].outputSchema for n in ("search_restaurants", "get_menu", "add_to_cart", "preview_order", "place_order", "track_order"))
+    assert {"restaurant_lat", "restaurant_lng"} <= set(core["track_order"].outputSchema["properties"])
 
 
 def test_mcp_place_order_without_confirmation_is_an_error(base, make_user):

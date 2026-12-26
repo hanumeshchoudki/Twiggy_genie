@@ -167,6 +167,8 @@ aside h2{color:#26384D;font-size:13px;font-weight:700;margin-bottom:10px}
 .proof{font:12px var(--body)}.proof .y{color:#087C3A}.proof .n{color:#B4232D}
 .stage{font-size:10px;padding-top:22px;z-index:0}.stage::before{width:14px;height:14px;top:2px;margin-left:-7px}
 .stage::after{top:8px;height:3px}.stage.cur::before{animation:ring-pulse 1.6s ease-out infinite}
+.delivery-map{height:230px;margin-top:10px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#EAF0F2}
+#deliveryMapStatus{margin:8px 0 0}
 .shield-item{background:#FFF3F3;border-color:#F4D6D8;border-left-color:var(--danger);border-radius:14px;color:#612329}
 .shield-item::before{content:"🛡 ";font-size:15px}
 .sheet-handle{display:none}.loyalty-card{border:1px dashed #9EB6A7!important;background:#F8FCF8!important}
@@ -349,7 +351,13 @@ html[data-theme="dark"] .field input,html[data-theme="dark"] .field select,html[
     <button type="button" class="sheet-handle" id="ticketHandle">⌃　My ticket</button>
     <section id="ticketSection"><h2>Your ticket</h2><div id="ticket"></div></section>
     <section id="groupPanel" hidden><h2>Group order</h2><div id="groupLive"></div><div id="groupActions"></div></section>
-    <section id="trackWrap" hidden><h2>Live order</h2><div id="track"></div></section>
+    <section id="trackWrap" hidden><h2>Live order</h2><div id="track"></div>
+      <div id="deliveryMapPanel" hidden>
+        <div id="deliveryMapEta" class="muted"></div>
+        <div id="deliveryMap" class="delivery-map" role="region" aria-label="Estimated restaurant to delivery location map"></div>
+        <p id="deliveryMapStatus" class="muted">Your location is requested only after you press “Use my location to view map.” Map tiles load from OpenStreetMap.</p>
+      </div>
+    </section>
     <section id="shieldSection"><h2>Safety shield</h2><div id="shield"><p class="muted">Nothing blocked yet. If a restaurant hides instructions in its text, they show up here and are ignored.</p></div></section>
     <section class="loyalty-card"><h2>Loyalty card <span class="demo-only">Demo only</span></h2><p class="muted">One stamp for every delivered order</p><div id="loyaltyStamps" class="stamp-slots"><i></i><i></i><i></i><i></i><i></i></div></section>
   </aside>
@@ -367,12 +375,12 @@ const API=location.origin; let TOKEN=localStorage.getItem('tw_token')||sessionSt
 localStorage.setItem('tw_sid',SID);
 let uiLanguage='en';
 const UI_TEXT={
-  en:{official:'Official Account',placeholder:'e.g. something spicy under ₹300, 30 minutes, no peanuts',send:'Send',ticket:'Your ticket',group:'Group order',live:'Live order',shield:'Safety shield',chat:'Chat',track:'Track',cancel:'Cancel order',yes:'Yes, place it',no:'No',voice:'Voice mode',voiceStop:'Stop voice',two:'Make it two',less:'Less spicy',cheaper:'Cheaper',change:'Change restaurant',myTicket:'⌃ My ticket'},
-  hi:{official:'आधिकारिक खाता',placeholder:'जैसे ₹300 से कम, 30 मिनट में, बिना मूंगफली का तीखा खाना',send:'भेजें',ticket:'आपका ऑर्डर',group:'ग्रुप ऑर्डर',live:'ऑर्डर की स्थिति',shield:'सुरक्षा जाँच',chat:'चैट',track:'ट्रैकिंग',cancel:'ऑर्डर रद्द करें',yes:'हाँ, ऑर्डर करें',no:'नहीं',voice:'वॉइस मोड',voiceStop:'वॉइस रोकें',two:'दो कर दें',less:'कम तीखा',cheaper:'सस्ता विकल्प',change:'रेस्तराँ बदलें',myTicket:'⌃ मेरा ऑर्डर'},
-  kn:{official:'ಅಧಿಕೃತ ಖಾತೆ',placeholder:'ಉದಾ: ₹300 ಒಳಗೆ, 30 ನಿಮಿಷದಲ್ಲಿ, ಕಡಲೆಕಾಯಿ ಇಲ್ಲದ ಖಾರವಾದ ಊಟ',send:'ಕಳುಹಿಸಿ',ticket:'ನಿಮ್ಮ ಆರ್ಡರ್',group:'ಗುಂಪು ಆರ್ಡರ್',live:'ಆರ್ಡರ್ ಸ್ಥಿತಿ',shield:'ಸುರಕ್ಷತಾ ಪರಿಶೀಲನೆ',chat:'ಚಾಟ್',track:'ಟ್ರ್ಯಾಕ್',cancel:'ಆರ್ಡರ್ ರದ್ದುಮಾಡಿ',yes:'ಹೌದು, ಆರ್ಡರ್ ಮಾಡಿ',no:'ಬೇಡ',voice:'ಧ್ವನಿ ಮೋಡ್',voiceStop:'ಧ್ವನಿ ನಿಲ್ಲಿಸಿ',two:'ಎರಡು ಮಾಡಿ',less:'ಕಡಿಮೆ ಖಾರ',cheaper:'ಕಡಿಮೆ ಬೆಲೆ',change:'ರೆಸ್ಟೋರೆಂಟ್ ಬದಲಿಸಿ',myTicket:'⌃ ನಿಮ್ಮ ಆರ್ಡರ್'}
+  en:{official:'Official Account',placeholder:'e.g. something spicy under ₹300, 30 minutes, no peanuts',send:'Send',ticket:'Your ticket',group:'Group order',live:'Live order',shield:'Safety shield',chat:'Chat',track:'Track',cancel:'Cancel order',yes:'Yes, place it',no:'No',voice:'Voice mode',voiceStop:'Stop voice',two:'Make it two',less:'Less spicy',cheaper:'Cheaper',change:'Change restaurant',myTicket:'⌃ My ticket',mapButton:'Use my location to view map',mapPrivacy:'Your location is requested only after you press “Use my location to view map.” Map tiles load from OpenStreetMap.',mapRequesting:'Requesting your location. It stays in this browser; OpenStreetMap receives map tile requests.',mapEta:'Estimated arrival: about {minutes} min remaining.',mapDelivered:'Delivered.',mapNoLocation:'This browser cannot provide your location. Your order ETA is still shown above.',mapDenied:'Location permission was denied. Your order ETA is still shown above.',mapUnavailableLocation:'Your location is unavailable. Your order ETA is still shown above.',mapTimeout:'Location request timed out. Your order ETA is still shown above.',mapNoCoords:'Location coordinates are unavailable. Your order ETA is still shown above.',mapRouteNote:'Approximate straight-line route; no courier GPS is connected. ETA is the app estimate above.',mapUnavailable:'Map unavailable: {error} Your order ETA is still shown above.',restaurantPin:'Restaurant (approximate)',youPin:'Your location'},
+  hi:{official:'आधिकारिक खाता',placeholder:'जैसे ₹300 से कम, 30 मिनट में, बिना मूंगफली का तीखा खाना',send:'भेजें',ticket:'आपका ऑर्डर',group:'ग्रुप ऑर्डर',live:'ऑर्डर की स्थिति',shield:'सुरक्षा जाँच',chat:'चैट',track:'ट्रैकिंग',cancel:'ऑर्डर रद्द करें',yes:'हाँ, ऑर्डर करें',no:'नहीं',voice:'वॉइस मोड',voiceStop:'वॉइस रोकें',two:'दो कर दें',less:'कम तीखा',cheaper:'सस्ता विकल्प',change:'रेस्तराँ बदलें',myTicket:'⌃ मेरा ऑर्डर',mapButton:'अपना स्थान देकर मैप देखें',mapPrivacy:'स्थान की अनुमति केवल “अपना स्थान देकर मैप देखें” दबाने पर मांगी जाएगी। मैप OpenStreetMap से लोड होगा।',mapRequesting:'आपका स्थान लिया जा रहा है। यह इसी ब्राउज़र में रहेगा; OpenStreetMap को मैप टाइल अनुरोध मिलेंगे।',mapEta:'अनुमानित आगमन: लगभग {minutes} मिनट बाकी।',mapDelivered:'डिलीवर हो गया।',mapNoLocation:'यह ब्राउज़र स्थान नहीं बता सकता। ऊपर ETA देखें।',mapDenied:'स्थान की अनुमति नहीं मिली। ऊपर ETA देखें।',mapUnavailableLocation:'आपका स्थान उपलब्ध नहीं है। ऊपर ETA देखें।',mapTimeout:'स्थान अनुरोध का समय समाप्त हुआ। ऊपर ETA देखें।',mapNoCoords:'स्थान निर्देशांक उपलब्ध नहीं हैं। ऊपर ETA देखें।',mapRouteNote:'यह अनुमानित सीधी रेखा है, लाइव कूरियर GPS नहीं। ETA ऊपर ऐप का अनुमान है।',mapUnavailable:'मैप उपलब्ध नहीं: {error} ऊपर ETA देखें।',restaurantPin:'रेस्तराँ (अनुमानित)',youPin:'आपका स्थान'},
+  kn:{official:'ಅಧಿಕೃತ ಖಾತೆ',placeholder:'ಉದಾ: ₹300 ಒಳಗೆ, 30 ನಿಮಿಷದಲ್ಲಿ, ಕಡಲೆಕಾಯಿ ಇಲ್ಲದ ಖಾರವಾದ ಊಟ',send:'ಕಳುಹಿಸಿ',ticket:'ನಿಮ್ಮ ಆರ್ಡರ್',group:'ಗುಂಪು ಆರ್ಡರ್',live:'ಆರ್ಡರ್ ಸ್ಥಿತಿ',shield:'ಸುರಕ್ಷತಾ ಪರಿಶೀಲನೆ',chat:'ಚಾಟ್',track:'ಟ್ರ್ಯಾಕ್',cancel:'ಆರ್ಡರ್ ರದ್ದುಮಾಡಿ',yes:'ಹೌದು, ಆರ್ಡರ್ ಮಾಡಿ',no:'ಬೇಡ',voice:'ಧ್ವನಿ ಮೋಡ್',voiceStop:'ಧ್ವನಿ ನಿಲ್ಲಿಸಿ',two:'ಎರಡು ಮಾಡಿ',less:'ಕಡಿಮೆ ಖಾರ',cheaper:'ಕಡಿಮೆ ಬೆಲೆ',change:'ರೆಸ್ಟೋರೆಂಟ್ ಬದಲಿಸಿ',myTicket:'⌃ ನಿಮ್ಮ ಆರ್ಡರ್',mapButton:'ನನ್ನ ಸ್ಥಳ ಬಳಸಿ ನಕ್ಷೆ ನೋಡಿ',mapPrivacy:'“ನನ್ನ ಸ್ಥಳ ಬಳಸಿ ನಕ್ಷೆ ನೋಡಿ” ಒತ್ತಿದ ನಂತರ ಮಾತ್ರ ಸ್ಥಳ ಅನುಮತಿ ಕೇಳಲಾಗುತ್ತದೆ. ನಕ್ಷೆ OpenStreetMap ನಿಂದ ಲೋಡ್ ಆಗುತ್ತದೆ.',mapRequesting:'ನಿಮ್ಮ ಸ್ಥಳವನ್ನು ಪಡೆಯಲಾಗುತ್ತಿದೆ. ಇದು ಈ ಬ್ರೌಸರ್‌ನಲ್ಲೇ ಇರುತ್ತದೆ; OpenStreetMap ನಕ್ಷೆ ಟೈಲ್ ವಿನಂತಿಗಳನ್ನು ಪಡೆಯುತ್ತದೆ.',mapEta:'ಅಂದಾಜು ಆಗಮನ: ಇನ್ನೂ ಸುಮಾರು {minutes} ನಿಮಿಷ.',mapDelivered:'ವಿತರಿಸಲಾಗಿದೆ.',mapNoLocation:'ಈ ಬ್ರೌಸರ್ ನಿಮ್ಮ ಸ್ಥಳವನ್ನು ನೀಡಲು ಸಾಧ್ಯವಿಲ್ಲ. ಮೇಲಿನ ETA ಲಭ್ಯವಿದೆ.',mapDenied:'ಸ್ಥಳ ಅನುಮತಿ ನಿರಾಕರಿಸಲಾಗಿದೆ. ಮೇಲಿನ ETA ಲಭ್ಯವಿದೆ.',mapUnavailableLocation:'ನಿಮ್ಮ ಸ್ಥಳ ಲಭ್ಯವಿಲ್ಲ. ಮೇಲಿನ ETA ಲಭ್ಯವಿದೆ.',mapTimeout:'ಸ್ಥಳ ವಿನಂತಿಯ ಸಮಯ ಮುಗಿದಿದೆ. ಮೇಲಿನ ETA ಲಭ್ಯವಿದೆ.',mapNoCoords:'ಸ್ಥಳದ ನಿರ್ದೇಶಾಂಕಗಳು ಲಭ್ಯವಿಲ್ಲ. ಮೇಲಿನ ETA ಲಭ್ಯವಿದೆ.',mapRouteNote:'ಇದು ಅಂದಾಜಿನ ನೇರ ಮಾರ್ಗ; ಕೂರಿಯರ್ GPS ಅಲ್ಲ. ಮೇಲಿನ ETA ಅಪ್ಲಿಕೇಶನ್‌ನ ಅಂದಾಜು.',mapUnavailable:'ನಕ್ಷೆ ಲಭ್ಯವಿಲ್ಲ: {error} ಮೇಲಿನ ETA ಲಭ್ಯವಿದೆ.',restaurantPin:'ರೆಸ್ಟೋರೆಂಟ್ (ಅಂದಾಜು)',youPin:'ನಿಮ್ಮ ಸ್ಥಳ'}
 };
 function ui(key,fallback){return UI_TEXT[uiLanguage][key]||fallback}
-function setUiLanguage(language){if(!UI_TEXT[language])return;uiLanguage=language;$('#uiLanguage').value=language;$('.official-badge').textContent=ui('official','Official Account');$('#msg').placeholder=ui('placeholder','Message');$('#sendButton').textContent=ui('send','Send');$('#ticketSection h2').textContent=ui('ticket','Your ticket');$('#groupPanel h2').textContent=ui('group','Group order');$('#trackWrap h2').textContent=ui('live','Live order');$('#shieldSection h2').textContent=ui('shield','Safety shield');$('#ticketHandle').textContent=ui('myTicket','⌃ My ticket');const nav=document.querySelectorAll('.bottom-nav span');['chat','ticket','track','shield'].forEach((key,i)=>nav[i].textContent=ui(key,key));$('#voiceMode').textContent=voiceMode?ui('voiceStop','Stop voice'):ui('voice','Voice mode')}
+function setUiLanguage(language){if(!UI_TEXT[language])return;uiLanguage=language;$('#uiLanguage').value=language;$('.official-badge').textContent=ui('official','Official Account');$('#msg').placeholder=ui('placeholder','Message');$('#sendButton').textContent=ui('send','Send');$('#ticketSection h2').textContent=ui('ticket','Your ticket');$('#groupPanel h2').textContent=ui('group','Group order');$('#trackWrap h2').textContent=ui('live','Live order');$('#shieldSection h2').textContent=ui('shield','Safety shield');$('#ticketHandle').textContent=ui('myTicket','⌃ My ticket');if($('#deliveryMapPanel').hidden)$('#deliveryMapStatus').textContent=ui('mapPrivacy','Your location is requested only after you press “Use my location to view map.” Map tiles load from OpenStreetMap.');const nav=document.querySelectorAll('.bottom-nav span');['chat','ticket','track','shield'].forEach((key,i)=>nav[i].textContent=ui(key,key));$('#voiceMode').textContent=voiceMode?ui('voiceStop','Stop voice'):ui('voice','Voice mode')}
 $('.lang').addEventListener('change',e=>setUiLanguage(e.currentTarget.value));
 const DIETS=[['nonveg','Non-veg'],['eggetarian','Eggetarian'],['veg','Vegetarian'],['jain','Jain']];
 const ALLERGENS=['peanut','tree nut','dairy','gluten','egg','soy','shellfish','fish','sesame'];
@@ -484,18 +492,57 @@ async function refreshShield(ev){const box=$('#shield');try{const j=await safeFe
   if(ev){if(box.querySelector('p.muted'))box.innerHTML='';
     const d=el('div','shield-item');d.append(el('div',null,ev.message));items.forEach(i=>d.append(el('code',null,'“'+i.blocked_text+'”')));box.prepend(d)}}catch(e){}}
 
-let es=null;
+let es=null,deliveryMap=null,leafletPromise=null,trackedOrderId=null,currentTrack=null;
 const STAGES=['PLACED','ACCEPTED','PREPARING','OUT_FOR_DELIVERY','DELIVERED'];
 const deliveredOrders=new Set();
 function renderTrack(o){$('#trackWrap').hidden=false;const t=$('#track');t.innerHTML='';
+  currentTrack=o;
+  const terminal=o.status==='DELIVERED'||o.status==='CANCELLED';
+  if(terminal){$('#deliveryMapPanel').hidden=true;if(deliveryMap){deliveryMap.remove();deliveryMap=null;$('#deliveryMap').replaceChildren()}}
+  $('#deliveryMapEta').textContent=o.status==='DELIVERED'?ui('mapDelivered','Delivered.'):ui('mapEta','Estimated arrival: about {minutes} min remaining.').replace('{minutes}',o.eta_remaining_minutes);
   if(o.status==='DELIVERED'){const key=String(o.order_id||o.id||'');if(key)deliveredOrders.add(key);[...$('#loyaltyStamps').children].forEach((stamp,i)=>stamp.classList.toggle('filled',i<Math.min(5,deliveredOrders.size)))}
   t.append(el('div',null,`${o.order_id} · ${o.restaurant} · ₹${o.total}`));
   if(o.status==='CANCELLED'){t.append(el('div','proof n','Cancelled'));return}
   const st=el('div','stages');const cur=STAGES.indexOf(o.status);
   STAGES.forEach((s,i)=>{const d=el('div','stage'+(i<=cur?' on':'')+(i===cur?' cur':''),s.replace(/_/g,' ').toLowerCase());st.append(d)});t.append(st);
   t.append(el('div','muted',o.status==='DELIVERED'?'Delivered. Enjoy!':`About ${o.eta_remaining_minutes} min to go`));
+  if(!terminal){const b=el('button','btn',ui('mapButton','Use my location to view map'));b.type='button';b.onclick=()=>showDeliveryMap(o);t.append(b)}
   if(o.can_cancel){const b=el('button','btn',ui('cancel','Cancel order'));b.onclick=()=>send('cancel my order');t.append(b)}}
-function watchOrder(o){if(es)es.close();let last='';es=new EventSource(`${API}/api/orders/${o.order_id}/stream?token=${encodeURIComponent(TOKEN)}`);
+function loadLeaflet(){if(window.L)return Promise.resolve(window.L);if(leafletPromise)return leafletPromise;
+  leafletPromise=new Promise((resolve,reject)=>{let cssReady=false,scriptReady=false,settled=false;
+    const finish=()=>{if(!settled&&cssReady&&scriptReady){settled=true;resolve(window.L)}};
+    const fail=()=>{if(!settled){settled=true;reject(new Error('Map assets could not be loaded.'))}};
+    const css=document.createElement('link');css.rel='stylesheet';css.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';css.onload=()=>{cssReady=true;finish()};css.onerror=fail;document.head.append(css);
+    const script=document.createElement('script');script.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';script.onload=()=>{scriptReady=true;finish()};script.onerror=fail;document.head.append(script);
+  }).catch(error=>{leafletPromise=null;throw error});
+  return leafletPromise}
+function showDeliveryMap(order){const panel=$('#deliveryMapPanel'),status=$('#deliveryMapStatus');panel.hidden=false;
+  $('#deliveryMapEta').textContent=ui('mapEta','Estimated arrival: about {minutes} min remaining.').replace('{minutes}',order.eta_remaining_minutes);
+  status.textContent=ui('mapRequesting','Requesting your location. It stays in this browser; OpenStreetMap receives map tile requests.');
+  if(!navigator.geolocation){status.textContent=ui('mapNoLocation','This browser cannot provide your location. Your order ETA is still shown above.');return}
+  const orderId=String(order.order_id);
+  navigator.geolocation.getCurrentPosition(async position=>{
+    if(!currentTrack||String(currentTrack.order_id)!==orderId||currentTrack.status==='DELIVERED'||currentTrack.status==='CANCELLED')return;
+    const restaurant=[Number(order.restaurant_lat),Number(order.restaurant_lng)],destination=[position.coords.latitude,position.coords.longitude];
+    const valid=([lat,lng])=>Number.isFinite(lat)&&Number.isFinite(lng)&&Math.abs(lat)<=90&&Math.abs(lng)<=180;
+    if(!valid(restaurant)||!valid(destination)){status.textContent=ui('mapNoCoords','Location coordinates are unavailable. Your order ETA is still shown above.');return}
+    try{const L=await loadLeaflet();
+      if(!currentTrack||String(currentTrack.order_id)!==orderId||currentTrack.status==='DELIVERED'||currentTrack.status==='CANCELLED')return;
+      if(deliveryMap)deliveryMap.remove();
+      deliveryMap=L.map('deliveryMap',{scrollWheelZoom:false});
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>'}).addTo(deliveryMap);
+      const restaurantLabel=ui('restaurantPin','Restaurant (approximate)'),locationLabel=ui('youPin','Your location');
+      L.marker(restaurant,{title:restaurantLabel,alt:restaurantLabel}).addTo(deliveryMap).bindTooltip(restaurantLabel);
+      L.marker(destination,{title:locationLabel,alt:locationLabel}).addTo(deliveryMap).bindTooltip(locationLabel);
+      L.polyline([restaurant,destination],{color:'#06C755',weight:4,dashArray:'8 8'}).addTo(deliveryMap);
+      deliveryMap.fitBounds([restaurant,destination],{padding:[24,24],maxZoom:15});
+      status.textContent=ui('mapRouteNote','Approximate straight-line route; no courier GPS is connected. ETA is the app estimate above.');
+    }catch(error){status.textContent=ui('mapUnavailable','Map unavailable: {error} Your order ETA is still shown above.').replace('{error}',error.message)}
+  },error=>{const key=error.code===1?'mapDenied':error.code===2?'mapUnavailableLocation':'mapTimeout';
+    const fallback=key==='mapDenied'?'Location permission was denied. Your order ETA is still shown above.':key==='mapUnavailableLocation'?'Your location is unavailable. Your order ETA is still shown above.':'Location request timed out. Your order ETA is still shown above.';
+    status.textContent=ui(key,fallback)
+  },{enableHighAccuracy:false,timeout:15000,maximumAge:60000})}
+function watchOrder(o){if(es)es.close();const orderId=String(o.order_id);if(trackedOrderId!==orderId){if(deliveryMap){deliveryMap.remove();deliveryMap=null}$('#deliveryMapPanel').hidden=true;$('#deliveryMap').replaceChildren();trackedOrderId=orderId}let last='';es=new EventSource(`${API}/api/orders/${o.order_id}/stream?token=${encodeURIComponent(TOKEN)}`);
   es.onmessage=m=>{const d=JSON.parse(m.data);renderTrack(d);if(d.status!==last&&last){const t=({ACCEPTED:'accepted the order',PREPARING:'is preparing your food',OUT_FOR_DELIVERY:'Your food is on the way',DELIVERED:'Delivered. Enjoy!'})[d.status];if(t)bot((d.status==='ACCEPTED'||d.status==='PREPARING'?d.restaurant+' ':'')+t)}last=d.status;if(['DELIVERED','CANCELLED'].includes(d.status))es.close()};
   es.onerror=()=>{}}
 

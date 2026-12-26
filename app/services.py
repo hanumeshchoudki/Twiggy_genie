@@ -623,6 +623,7 @@ def order_dict(db: Session, o: Order) -> dict:
     rating = db.query(OrderRating).filter(OrderRating.order_id == o.id).first()
     rating_out = {"stars": rating.stars, "comment": rating.comment} if rating else None
     return {"order_id": o.id, "status": o.status, "restaurant": rest.name, "total": o.total, "items": o.items,
+            "restaurant_lat": rest.lat, "restaurant_lng": rest.lng,
             "eta_minutes": o.eta_minutes, "eta_remaining_minutes": 0 if o.status in ("DELIVERED", "CANCELLED") else max(0, int(round(times[-1] - el))),
             "can_cancel": o.status in ("PLACED", "ACCEPTED"), "placed_at": o.placed_at.replace(tzinfo=timezone.utc).isoformat(),
             "rating": rating_out,
